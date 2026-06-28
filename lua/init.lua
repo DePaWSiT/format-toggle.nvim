@@ -1,3 +1,5 @@
+local format_util = require("DePaWSiT.format_util")
+
 local M = {}
 local config = {}
 
@@ -9,5 +11,9 @@ end
 function M.get_config()
 	return config
 end
+
+vim.api.nvim_create_user_command("FormatToggle", function(toggle_opts)
+	format_util.toggle_formatter(toggle_opts.args)
+end, { nargs = 1 })
 
 return M

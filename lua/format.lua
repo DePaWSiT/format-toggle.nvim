@@ -26,13 +26,15 @@ function M.conform_formatters()
 		formatters = vim.tbl_filter(function(formatter)
 			return not disabled_formatters[formatter]
 		end, formatters)
+		local config = require("init").get_config()
+		local prefix = config.prefix
 
 		if #formatters == 0 then
-			return "󰉼 None"
+			return prefix .. "󰉼 None"
 		end
 
 		local primary = formatters[1]
-		return "󰉼 " .. primary .. (#formatters > 1 and " +" .. (#formatters - 1) or "")
+		return prefix .. "󰉼 " .. primary .. (#formatters > 1 and " +" .. (#formatters - 1) or "")
 	end
 end
 
