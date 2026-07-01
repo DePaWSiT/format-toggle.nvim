@@ -1,0 +1,8 @@
+---@meta
+---@class Options
+---@field prefix string?
+---@field toggle_cmd string?
+---
+---@class Conform_formatter_return
+---@field formatters string[]
+---@field display_text string
