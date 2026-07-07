@@ -9,17 +9,18 @@ Nor am i particulary experienced with lua
 
 ## Setup
 Starting with adding the plugin to your config
+This does use Lazy.nvim as that is what i use
 ```lua
 return {
     "DePaWSiT/format-toggle.nvim",
     lazy = true,
+    event = { "BufRead", "BufNewFile" },
     cmd = { "FormatToggle" } 
     opts = {
         prefix = "󰉼",
     },
 }
 ```
-
 Next is the need to get the list of non-disabled formatters over to conform.
 I like to have it on the format_on_save function so here is how that goes.
 When combined with Lazy.nvim, you can do it in a few ways:
