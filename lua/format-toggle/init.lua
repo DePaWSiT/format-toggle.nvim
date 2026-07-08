@@ -25,7 +25,9 @@ function M.create_user_commands()
   end, { nargs = "*" })
 end
 
-M.formatter_display = format_util.formatter_display()
+M.formatter_display = function()
+  return format_util.formatter_display()
+end
 M.is_disabled = function(name)
   return format_util.is_disabled(name)
 end
