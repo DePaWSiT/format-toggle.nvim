@@ -17,17 +17,20 @@ return {
     event = { "BufRead", "BufNewFile" },
     cmd = { "FormatToggle" } 
     opts = {
+        --prefix for displaying active formatter(s)
         prefix = "󰉼",
+        --command for using format-toggle (must match the cmd above if you use Lazy)
+        toggle_cmd = "FormatToggle"
     },
 }
 ```
 Next is the need to get the list of non-disabled formatters over to conform.
 I like to have it on the format_on_save function so here is how that goes.
 When combined with Lazy.nvim, you can do it in a few ways:
-1. Have opts be a function and make it return the table (i don't use this option so might have a typo or something)
+Have opts be a function and make it return the table (i don't use this option so might have a typo or something)
 ```lua
 opts = function()
-    local formatters = require("format.toggle").format_util.conform_formatters()
+    local formatters = require("format-toggle").available_formatters()
     format_on_save = {
         formatters = formatters,
         -- own config parts
@@ -35,14 +38,14 @@ opts = function()
 end
 ```
 
-2. Pass opts to config and put it all there
+Pass opts to config and put it all there
 ```lua
 opts = {
     -- own opts here
 },
 config = function(_, opts)
     opts.format_on_save = function(bufnr)
-      local formatters = require("format-toggle").format_util.conform_formatters(bufnr)
+      local formatters = require("format-toggle").available_formatters(bufnr)
       return {
         formatters = formatters.formatters,
         -- own config here
@@ -69,23 +72,23 @@ Which will produce a message that stylua is disabled or enabled
 Should probably be an independant thing but i wanted it in lualine so in lualine it shall go
 if you don't want it in lualine you can use
 ```lua
-require("format-toggle").format_util.formatter_display()
+require("format-toggle").formatter_display()
 ```
 which should return active formatters
 
 If you already use lualine
 ```lua
 opts = function(_, opts)
-    local format_util = require("format-toggle").format_util
+    local format_toggle = require("format-toggle")
     opts.sections = {
-      lualine_x = { format_util.formatter_display },
+      lualine_x = { format_toggle.formatter_display },
     }
   end,
 ```
 choose the location yourself but this should give you a general idea how to use it
 
 ## TODO:
-- [ ] The ability to set your own FormatToggle command
+- [x] The ability to set your own FormatToggle command
 - [ ] Select formatter to toggle with a picker of choice instead of typing (will still probably type it tho)
 - [ ] The ability to set a keybind (is probably just a documentation thing as you should be able to map a command to a function call)
-- [ ] remove the format_util object when calling methods as it looks stupid and serves no purpose (skill issue)
+- [x] remove the format_util object when calling methods as it looks stupid and serves no purpose (skill issue)

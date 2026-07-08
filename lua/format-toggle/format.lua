@@ -37,8 +37,8 @@ function M.conform_formatters(bufnr)
       return not M.is_disabled(formatter)
     end, formatters)
 
-    local config = require("format-toggle").get_config()
-    local prefix = config.prefix
+    local options = require("format-toggle.options").get_options()
+    local prefix = options.prefix
 
     if #formatters == 0 then
       return { formatters = formatters, display_text = prefix .. " None" }
