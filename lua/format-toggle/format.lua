@@ -3,14 +3,28 @@ local M = {}
 ---@type table<string, boolean>
 local disabled_formatters = {}
 
----Toggle formatter by giving the name of the formatter
----@param name string Name of the formatter
-function M.toggle_formatter(name)
-  disabled_formatters[name] = not M.is_disabled(name)
-  vim.notify(string.format("%s %s", name, disabled_formatters[name] and "disabled" or "enabled"), 2)
+---refresh lualine if available
+local function lualine_refresh()
   local ok_lualine, lualine = pcall(require, "lualine")
   if ok_lualine then
     lualine.refresh()
+  end
+end
+
+---Toggle formatter by giving the name of the formatter
+---@param name string Name of the formatter
+function M.toggle_formatter(name)
+  local bufnr = vim.api.nvim_get_current_buf()
+  local ok_conform, conform = pcall(require, "conform")
+  if ok_conform then
+    local formatters = conform.list_formatters_for_buffer(bufnr)
+    for _, value in pairs(formatters) do
+      if name == value then
+        disabled_formatters[name] = not M.is_disabled(name)
+        vim.notify(string.format("%s %s", name, disabled_formatters[name] and "disabled" or "enabled"), 2)
+      end
+    end
+    lualine_refresh()
   end
 end
 
@@ -45,7 +59,7 @@ function M.conform_formatters(bufnr)
     end
 
     local primary = formatters[1]
-    local display_text = prefix .. " " .. primary .. (#formatters > 1 and " +" .. (#formatters - 1) or "")
+    local display_text = prefix .. " " .. primary .. (#formatters > 1 and " + " .. (#formatters - 1) or "")
     return { formatters = formatters, display_text = display_text }
   end
 
