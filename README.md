@@ -7,15 +7,24 @@ and removes them from the list of formatters that get passed on to conform.nvim
 Partially written with (help of) AI. I am not very familiar with (n)vim api? (the vim. methods)
 Nor am i particulary experienced with lua
 
+## Requirements
+- [confirm.nvim](https://github.com/stevearc/conform.nvim/tree/master)
+- [lualine.nvim](https://github.com/nvim-lualine/lualine.nvim) (optional)
+
 ## Setup
 Starting with adding the plugin to your config
-This does use Lazy.nvim as that is what i use
+This is how that would look like using Lazy.nvim
 ```lua
 return {
     "DePaWSiT/format-toggle.nvim",
     lazy = true,
-    event = { "BufRead", "BufNewFile" },
+    event = { "BufNewFile", "BufReadPre" },
     cmd = { "FormatToggle" } 
+    dependencies = { 
+        "stevearc/conform.nvim", 
+        -- optional
+        -- "nvim-lualine/lualine.nvim" 
+    },
     opts = {
         --prefix for displaying active formatter(s)
         prefix = "󰉼",
