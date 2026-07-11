@@ -24,20 +24,25 @@ return {
     },
 }
 ```
+### In conform.nvim
 Next is the need to get the list of non-disabled formatters over to conform.
 I like to have it on the format_on_save function so here is how that goes.
 When combined with Lazy.nvim, you can do it in a few ways:
 Have opts be a function and make it return the table (i don't use this option so might have a typo or something)
+#### Option 1 in opts
 ```lua
 opts = function()
     local formatters = require("format-toggle").available_formatters()
-    format_on_save = {
-        formatters = formatters,
-        -- own config parts
+    return {
+        -- other opts
+        format_on_save = {
+            formatters = formatters,
+            -- own config parts
+        }
     }
 end
 ```
-
+#### Option 2 in config
 Pass opts to config and put it all there
 ```lua
 opts = {
@@ -59,14 +64,15 @@ end
 ## Usage
 Pretty straightforward stuff:
 ```txt
-:FormatToggle <formatter-name>
+:FormatToggle <formatter1-name> ...
 ```
 
 Want to toggle stylua?
 ```txt
 :FormatToggle stylua
 ```
-Which will produce a message that stylua is disabled or enabled
+Which will produce a message that stylua is disabled or enabled.
+You should be able to toggle multiple formatters by providing multiple formatter-names separated by a space
 
 ## Getting active formatters
 Should probably be an independant thing but i wanted it in lualine so in lualine it shall go
@@ -91,4 +97,8 @@ choose the location yourself but this should give you a general idea how to use 
 - [x] The ability to set your own FormatToggle command
 - [ ] Select formatter to toggle with a picker of choice instead of typing (will still probably type it tho)
 - [ ] The ability to set a keybind (is probably just a documentation thing as you should be able to map a command to a function call)
-- [x] remove the format_util object when calling methods as it looks stupid and serves no purpose (skill issue)
+- [x] Remove the format_util object when calling methods as it looks stupid and serves no purpose (skill issue)
+- [ ] Change lsp behavior on command so you can do 
+```txt
+:FormatToggle lsp <option>
+```
