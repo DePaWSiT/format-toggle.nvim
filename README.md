@@ -86,6 +86,11 @@ Want to toggle stylua?
 Which will produce a message that stylua is disabled or enabled.
 You should be able to toggle multiple formatters by providing multiple formatter-names separated by a space
 
+If you want to select from a list of available formatters for the buffer, you can do
+```txt
+:FormatToggle
+```
+which will open a picker menu for toggling available formatters
 ## Getting active formatters
 Should probably be an independant thing but i wanted it in lualine so in lualine it shall go
 if you don't want it in lualine you can use
