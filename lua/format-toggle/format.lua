@@ -12,12 +12,16 @@ local function lualine_refresh()
 end
 
 ---Toggle formatter by giving the name of the formatter
----@param name string Name of the formatter
+---@param name string? Name of the formatter
 function M.toggle_formatter(name)
   local bufnr = vim.api.nvim_get_current_buf()
   local ok_conform, conform = pcall(require, "conform")
   if ok_conform then
     local formatters = conform.list_formatters_for_buffer(bufnr)
+    if not name then
+      require("format-toggle.picker").picker(formatters)
+      return
+    end
     for _, value in pairs(formatters) do
       if name == value then
         disabled_formatters[name] = not M.is_disabled(name)

@@ -4,13 +4,30 @@ local M = {}
 local options = {
   prefix = "",
   toggle_cmd = "FormatToggle",
+  picker = "generic",
 }
 
+---get picker based on availability
+---@return Picker_options
+local function search_picker()
+  local ok_snacks_picker, _ = pcall(require, "snacks.picker")
+  if ok_snacks_picker then
+    return "snacks"
+  else
+    return "generic"
+  end
+end
+
+---Set options
+---@return Options
 function M.get_options()
   return options
 end
 
+---Set options
+---@param user_opts Options
 function M.set_options(user_opts)
+  options.picker = search_picker()
   options = vim.tbl_extend("force", options, user_opts)
 end
 
