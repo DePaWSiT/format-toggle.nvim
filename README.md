@@ -30,6 +30,9 @@ return {
         prefix = "󰉼",
         --command for using format-toggle (must match the cmd above if you use Lazy)
         toggle_cmd = "FormatToggle"
+        --picker you want to use, currently only support for snacks.picker (defaults to 'generic')
+        --picker = "snacks"
+        --picker = "generic"
     },
 }
 ```
@@ -83,6 +86,11 @@ Want to toggle stylua?
 Which will produce a message that stylua is disabled or enabled.
 You should be able to toggle multiple formatters by providing multiple formatter-names separated by a space
 
+If you want to select from a list of available formatters for the buffer, you can do
+```txt
+:FormatToggle
+```
+which will open a picker menu for toggling available formatters
 ## Getting active formatters
 Should probably be an independant thing but i wanted it in lualine so in lualine it shall go
 if you don't want it in lualine you can use
@@ -104,7 +112,7 @@ choose the location yourself but this should give you a general idea how to use 
 
 ## TODO:
 - [x] The ability to set your own FormatToggle command
-- [ ] Select formatter to toggle with a picker of choice instead of typing (will still probably type it tho)
+- [x] Select formatter to toggle with a picker of choice instead of typing (will still probably type it tho)
 - [ ] The ability to set a keybind (is probably just a documentation thing as you should be able to map a command to a function call)
 - [x] Remove the format_util object when calling methods as it looks stupid and serves no purpose (skill issue)
 - [ ] Change lsp behavior on command so you can do 

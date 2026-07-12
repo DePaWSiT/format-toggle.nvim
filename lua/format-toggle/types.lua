@@ -2,7 +2,10 @@
 ---@class Options
 ---@field prefix string?
 ---@field toggle_cmd string?
+---@field picker Picker_options?
 ---
 ---@class Conform_formatter_return
 ---@field formatters string[]
 ---@field display_text string
+---
+---@alias Picker_options "snacks" | "generic"
