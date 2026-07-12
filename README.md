@@ -30,6 +30,9 @@ return {
         prefix = "󰉼",
         --command for using format-toggle (must match the cmd above if you use Lazy)
         toggle_cmd = "FormatToggle"
+        --picker you want to use, currently only support for snacks.picker (defaults to 'generic')
+        --picker = "snacks"
+        --picker = "generic"
     },
 }
 ```
@@ -104,7 +107,7 @@ choose the location yourself but this should give you a general idea how to use 
 
 ## TODO:
 - [x] The ability to set your own FormatToggle command
-- [ ] Select formatter to toggle with a picker of choice instead of typing (will still probably type it tho)
+- [x] Select formatter to toggle with a picker of choice instead of typing (will still probably type it tho)
 - [ ] The ability to set a keybind (is probably just a documentation thing as you should be able to map a command to a function call)
 - [x] Remove the format_util object when calling methods as it looks stupid and serves no purpose (skill issue)
 - [ ] Change lsp behavior on command so you can do 
