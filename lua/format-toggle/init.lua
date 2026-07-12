@@ -15,8 +15,7 @@ function M.create_user_commands()
   vim.api.nvim_create_user_command(options.get_options().toggle_cmd, function(toggle_opts)
     local opts_count = #toggle_opts.fargs
     if opts_count == 0 then
-      --TODO: implement picker support alternative
-      vim.notify("picker support not yet implemented", 2)
+      format_util.toggle_formatter()
     else
       for _, arg in ipairs(toggle_opts.fargs) do
         format_util.toggle_formatter(arg)
