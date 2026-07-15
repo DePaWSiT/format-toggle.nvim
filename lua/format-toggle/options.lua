@@ -5,6 +5,7 @@ local options = {
   prefix = "",
   toggle_cmd = "FormatToggle",
   picker = "generic",
+  lsp_format = "never",
 }
 
 ---get picker based on availability
@@ -29,6 +30,11 @@ end
 function M.set_options(user_opts)
   options.picker = search_picker()
   options = vim.tbl_extend("force", options, user_opts)
+end
+
+function M.set_lsp_format_option(option)
+  options.lsp_format = option
+  vim.notify("Update lsp_format_option to: " .. option, 2)
 end
 
 return M

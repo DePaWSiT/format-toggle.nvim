@@ -17,9 +17,28 @@ function M.toggle_formatter(name)
   local bufnr = vim.api.nvim_get_current_buf()
   local ok_conform, conform = pcall(require, "conform")
   if ok_conform then
+    -- check for lsp option
+    if name == "lsp" then
+      require("format-toggle.picker").picker(
+        { "never", "fallback", "prefer", "first", "last" },
+        { prompt = "Choose lsp option: " },
+        function(item, _)
+          if item then
+            require("format-toggle.options").set_lsp_format_option(item)
+          end
+        end
+      )
+      return
+    end
     local formatters = conform.list_formatters_for_buffer(bufnr)
+    -- when going through the picker, add lsp as option
     if not name then
-      require("format-toggle.picker").picker(formatters)
+      table.insert(formatters, "lsp")
+      require("format-toggle.picker").picker(formatters, { prompt = "Choose formatter: " }, function(item, _)
+        if item then
+          M.toggle_formatter(item)
+        end
+      end)
       return
     end
     for _, value in pairs(formatters) do
