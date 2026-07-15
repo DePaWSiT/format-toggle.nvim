@@ -7,6 +7,7 @@
 ---
 ---@class Conform_formatter_return
 ---@field formatters string[]
+---@field lsp_format lsp_format_opts
 ---@field display_text string
 ---
 ---@alias Picker_options "snacks" | "generic"

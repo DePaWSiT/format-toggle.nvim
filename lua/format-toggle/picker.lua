@@ -18,7 +18,7 @@ end
 local function snacks_picker(items, format_opts, callback)
   local ok_snacks_picker, picker = pcall(require, "snacks.picker")
   if not ok_snacks_picker then
-    vim.notify("Could not find snacks.picker as available picker", 3)
+    vim.notify("Could not find snacks.picker as available picker", 3, opts.notif_opts)
     return
   end
   picker.select(items, { prompt = format_opts.prompt }, callback)
@@ -30,7 +30,7 @@ end
 ---@param callback fun(item: string, idx: integer)
 function M.picker(items, format_opts, callback)
   if #items == 0 then
-    vim.notify("No items found for the picker", 3)
+    vim.notify("No items found for the picker", 3, opts.notif_opts)
     return
   elseif opts.picker == "snacks" then
     snacks_picker(items, format_opts, callback)
