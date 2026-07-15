@@ -4,40 +4,38 @@ local M = {}
 local opts = require("format-toggle.options").get_options()
 
 ---generic picker
----@param formatters string[]
-local function generic_picker(formatters)
-  vim.ui.select(formatters, { prompt = "Choose formatter" }, function(item, _)
-    if item then
-      require("format-toggle.format").toggle_formatter(item)
-    end
-  end)
+---@param items string[]
+---@param format_opts vim.ui.select.Opts
+---@param callback fun(item:string, idx:integer)
+local function generic_picker(items, format_opts, callback)
+  vim.ui.select(items, format_opts, callback)
 end
 
 ---snacks picker
----@param formatters string[]
-local function snacks_picker(formatters)
+---@param items string[]
+---@param format_opts vim.ui.select.Opts
+---@param callback fun(item:string, idx:integer)
+local function snacks_picker(items, format_opts, callback)
   local ok_snacks_picker, picker = pcall(require, "snacks.picker")
   if not ok_snacks_picker then
-    vim.notify("Could not find snacks.picker as available picker", 2)
+    vim.notify("Could not find snacks.picker as available picker", 3, opts.notif_opts)
     return
   end
-  picker.select(formatters, { prompt = "Choose formatter" }, function(item, _)
-    if item then
-      require("format-toggle.format").toggle_formatter(item)
-    end
-  end)
+  picker.select(items, { prompt = format_opts.prompt }, callback)
 end
 
 ---opens selected/found picker with formatters for options to enable or disable
----@param formatters string[]
-function M.picker(formatters)
-  if #formatters == 0 then
-    vim.notify("No formatters found for the buffer", 2)
+---@param items string[]
+---@param format_opts vim.ui.select.Opts
+---@param callback fun(item: string, idx: integer)
+function M.picker(items, format_opts, callback)
+  if #items == 0 then
+    vim.notify("No items found for the picker", 3, opts.notif_opts)
     return
   elseif opts.picker == "snacks" then
-    snacks_picker(formatters)
+    snacks_picker(items, format_opts, callback)
   else
-    generic_picker(formatters)
+    generic_picker(items, format_opts, callback)
   end
 end
 
