@@ -11,7 +11,7 @@ Nor am i particulary experienced with lua
 
 ## Requirements
 
-- [confirm.nvim](https://github.com/stevearc/conform.nvim/tree/master)
+- [conform.nvim](https://github.com/stevearc/conform.nvim/tree/master)
 - [lualine.nvim](https://github.com/nvim-lualine/lualine.nvim) (optional)
 
 ## Setup
