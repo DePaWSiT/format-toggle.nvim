@@ -24,7 +24,19 @@ return {
     "DePaWSiT/format-toggle.nvim",
     lazy = true,
     event = { "BufNewFile", "BufReadPre" },
-    cmd = { "FormatToggle" }
+    cmd = { "FormatToggle" },
+    keys = function()
+        return {
+          {
+            "<leader>ft",
+            function()
+                vim.cmd("FormatToggle")
+            end,
+            mode = "n",
+            desc = "Toggle formatter",
+          },
+        }
+    end,
     dependencies = {
         "stevearc/conform.nvim",
         -- optional
@@ -159,7 +171,7 @@ choose the location yourself but this should give you a general idea how to use 
 
 - [x] The ability to set your own FormatToggle command
 - [x] Select formatter to toggle with a picker of choice instead of typing (will still probably type it tho)
-- [ ] The ability to set a keybind (is probably just a documentation thing as you should be able to map a command to a function call)
+- [x] The ability to set a keybind (is probably just a documentation thing as you should be able to map a command to a function call)
 - [x] Remove the format_util object when calling methods as it looks stupid and serves no purpose (skill issue)
 - [x] Change lsp behavior on command so you can do
 
